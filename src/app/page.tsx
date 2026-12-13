@@ -1,29 +1,26 @@
 import SmoothScroll from "./components/SmoothScroll";
-import AOSProvider from "./components/AOSProvider";
 import Preloader from "./components/Preloader";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import About from "./pages/About";
+import Hero from "./pages/Hero";
 import Skills from "./pages/Skills";
 import Services from "./pages/Services";
 import Projects from "./pages/Projects";
+import Experience from "./pages/Experience";
 import Contact from "./pages/Contact";
 
 export default function Page() {
   return (
     <>
       <Preloader />
-      <AOSProvider>
-        <SmoothScroll>
-          <Home />
-          <About />
+      <SmoothScroll>
+        <main>
+          <Hero />
           <Skills />
           <Services />
           <Projects />
+          <Experience />
           <Contact />
-          <Footer />
-        </SmoothScroll>
-      </AOSProvider>
+        </main>
+      </SmoothScroll>
     </>
   );
 }

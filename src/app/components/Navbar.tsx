@@ -1,127 +1,104 @@
 "use client";
-import { useState, useEffect } from "react";
-import Link from "next/link";
+
+import { useEffect, useState } from "react";
+
+const links = [
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Services", href: "#services" },
+  { name: "Work", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
+];
+
+function Logo() {
+  return (
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="18" fill="#0a0a0a" />
+      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.25" stroke="#c9ccd1" strokeOpacity=".5" strokeWidth="1.5" />
+      <path
+        d="M12 43V21h11v3H15v6h7v3h-7v10zm13 0v-3l10-16h-9v-3h13v3L29 40h10v3zm18 0V24h-5v-3h14v3h-6v19z"
+        fill="#f2f2f2"
+      />
+      <circle cx="51" cy="42" r="2.5" fill="#d71920" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  // Deteksi scroll untuk efek glassmorphism yang lebih kuat saat di-scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: "HOME", href: "/" },
-    { name: "ABOUT", href: "#about" },
-    { name: "SKILLS", href: "#skills" },
-    { name: "SERVICES", href: "#services" },
-    { name: "PROJECTS", href: "#projects" },
-    { name: "CONTACT", href: "#contact" },
-  ];
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-background/80 backdrop-blur-md py-4 border-b border-foreground/10"
-            : "bg-transparent py-6"
-        }`}
-      >
-        <div className="container mx-auto px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="z-50 relative group"
-            onClick={() => setIsOpen(false)}
-            aria-label="FZT Logo"
-          >
-            <svg
-              width="48"
-              height="48"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:scale-105"
-            >
-              <rect x="2" y="2" width="60" height="60" rx="18" fill="#171717" />
-              <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.25" stroke="#f4b95e" strokeOpacity=".65" strokeWidth="1.5" />
-              <path d="M12 43V21h11v3H15v6h7v3h-7v10zm13 0v-3l10-16h-9v-3h13v3L29 40h10v3zm18 0V24h-5v-3h14v3h-6v19z" fill="white" />
-              <circle cx="51" cy="42" r="2" fill="#f4b95e" />
-            </svg>
-          </Link>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-10">
+          <a href="#home" aria-label="Back to top" onClick={() => setOpen(false)}>
+            <Logo />
+          </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="relative overflow-hidden group h-fit"
+          <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-white/10 bg-background/60 px-2 py-1.5 backdrop-blur-md lg:flex">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="group relative overflow-hidden rounded-full px-4 py-2 text-sm text-silver transition-colors hover:text-foreground"
               >
-                <div className="text-sm font-medium text-foreground/70 transition-transform duration-300 ease-in-out group-hover:-translate-y-full">
-                  {link.name}
-                </div>
-                <div className="absolute top-0 left-0 w-full text-sm font-semibold text-foreground transition-transform duration-300 ease-in-out translate-y-full group-hover:translate-y-0 text-center">
-                  {link.name}
-                </div>
-              </Link>
+                <span className="block transition-transform duration-300 group-hover:-translate-y-full">{l.name}</span>
+                <span className="absolute inset-x-4 top-full block text-red transition-transform duration-300 group-hover:-translate-y-full" aria-hidden="true">
+                  {l.name}
+                </span>
+              </a>
             ))}
-          </div>
+          </nav>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative z-50 p-2 text-foreground focus:outline-none group"
-            aria-label="Toggle Menu"
+          <a
+            href="#contact"
+            className="hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#b5141a] lg:inline-flex"
           >
-            <div className="w-6 h-6 flex flex-col justify-center gap-[5px]">
-              <span
-                className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-                  isOpen ? "rotate-45 translate-y-[7px]" : ""
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-                  isOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-                  isOpen ? "-rotate-45 -translate-y-[7px]" : ""
-                }`}
-              />
-            </div>
+            <span className="h-2 w-2 rounded-full bg-white" />
+            Let&apos;s talk
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-background/60 backdrop-blur-md lg:hidden"
+          >
+            <span className="relative block h-3 w-5">
+              <span className={`absolute left-0 block h-0.5 w-5 bg-foreground transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 block h-0.5 w-5 bg-foreground transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"}`} />
+            </span>
           </button>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-background/98 z-40 flex flex-col items-center justify-center gap-8 transition-all duration-500 ease-in-out md:hidden ${
-          isOpen
-            ? "opacity-100 visible translate-y-0"
-            : "opacity-0 invisible -translate-y-10"
+        className={`fixed inset-0 z-40 flex flex-col justify-end bg-background px-5 pb-10 transition-[clip-path] duration-700 ease-[cubic-bezier(.77,0,.18,1)] lg:hidden ${
+          open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
+        aria-hidden={!open}
       >
-        {navLinks.map((link, i) => (
-          <Link
-            key={link.name}
-            href={link.href}
-            onClick={() => setIsOpen(false)}
-            className={`text-4xl font-light text-foreground hover:text-foreground/70 transition-all duration-300 transform ${
-              isOpen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-            }`}
-            style={{ transitionDelay: `${i * 100}ms` }}
-          >
-            {link.name}
-          </Link>
-        ))}
+        <nav aria-label="Mobile" className="flex flex-col">
+          {links.map((l, i) => (
+            <a
+              key={l.href}
+              href={l.href}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setOpen(false)}
+              className="flex items-baseline justify-between border-b border-line py-3 font-display text-5xl font-bold tracking-[-0.04em] text-foreground"
+            >
+              {l.name}
+              <span className="font-sans text-sm font-normal text-red">0{i + 1}</span>
+            </a>
+          ))}
+        </nav>
+        <p className="mt-8 text-sm text-muted">fachrifat05@gmail.com</p>
       </div>
     </>
   );
