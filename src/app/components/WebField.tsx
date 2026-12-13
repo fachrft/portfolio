@@ -98,10 +98,12 @@ export default function WebField({ className = "" }: { className?: string }) {
     };
 
     const build = () => {
-      const r = canvas.getBoundingClientRect();
+      // layout size, not getBoundingClientRect: the scroll exit scales this canvas,
+      // and measuring mid-animation would rebuild the web at a tiny, blurry size
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = r.width;
-      h = r.height;
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -204,15 +206,18 @@ export default function WebField({ className = "" }: { className?: string }) {
 
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
+      if (!r.width || !r.height) return;
+      mouse.x = ((e.clientX - r.left) * w) / r.width;
+      mouse.y = ((e.clientY - r.top) * h) / r.height;
       if (still) draw(0);
     };
     const onLeave = () => {
       mouse.x = mouse.y = -9999;
     };
 
-    const ro = new ResizeObserver(build);
+    const ro = new ResizeObserver(() => {
+      if (canvas.clientWidth !== w || canvas.clientHeight !== h) build();
+    });
     ro.observe(canvas);
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
