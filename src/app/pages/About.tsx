@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import PhotoShader from "../components/PhotoShader";
 import { gsap, MOTION_OK } from "../lib/gsap";
 
 const intro =
@@ -33,10 +33,27 @@ export default function About() {
         );
         gsap.fromTo(
           ".ab-photo",
-          { yPercent: -10, scale: 1.15 },
+          { yPercent: 6 },
           {
-            yPercent: 10,
+            yPercent: 0,
+            ease: "none",
+            scrollTrigger: { trigger: ".ab-frame", start: "top bottom", end: "center center", scrub: true },
+          }
+        );
+        gsap.fromTo(
+          ".ab-circle",
+          { scale: 0.6 },
+          {
             scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: ".ab-frame", start: "top bottom", end: "center center", scrub: true },
+          }
+        );
+        gsap.fromTo(
+          ".ab-back",
+          { yPercent: 30 },
+          {
+            yPercent: -10,
             ease: "none",
             scrollTrigger: { trigger: ".ab-frame", start: "top bottom", end: "bottom top", scrub: true },
           }
@@ -70,23 +87,30 @@ export default function About() {
     <section id="about" ref={root} className="relative bg-background pt-12 pb-24 sm:pt-16 sm:pb-36">
       <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <figure className="mx-auto w-full max-w-[460px] lg:max-w-none">
-          <div className="ab-frame relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#1a1a1a]">
-            <div className="ab-photo absolute inset-x-0 -top-[10%] h-[120%]">
-              <Image
-                src="/profile.jpg"
-                alt="Portrait of Fachrifat Zhafran Triyadi"
-                fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover object-[center_18%] grayscale contrast-[1.08] brightness-[0.95]"
-              />
+          <div
+            className="ab-frame relative aspect-[4/5] overflow-hidden rounded-[24px] border border-line bg-[#111]"
+            data-cursor="Hover me"
+          >
+            <span
+              aria-hidden="true"
+              className="ab-back pointer-events-none absolute inset-x-0 top-[4%] text-center font-display text-[clamp(120px,19vw,300px)] leading-none font-bold tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(201,204,209,0.22)]"
+            >
+              FZT
+            </span>
+            <div
+              aria-hidden="true"
+              className="ab-circle absolute bottom-[-18%] left-1/2 aspect-square w-[82%] -translate-x-1/2 rounded-full bg-red"
+            />
+            <div className="ab-photo absolute inset-0">
+              <PhotoShader src="/profile-cutout.webp" alt="Portrait of Fachrifat Zhafran Triyadi" />
             </div>
-            <span className="absolute bottom-4 left-4 rounded-full bg-background/80 px-3 py-1.5 text-xs text-silver backdrop-blur">
+            <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-background/80 px-3 py-1.5 text-xs text-silver backdrop-blur">
               Jakarta, Indonesia
             </span>
           </div>
           <figcaption className="mt-4 flex items-center justify-between text-sm text-muted">
             <span>Fachrifat Zhafran Triyadi</span>
-            <span className="text-red">●</span>
+            <span className="hidden sm:inline">Hover the photo</span>
           </figcaption>
         </figure>
 

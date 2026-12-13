@@ -65,7 +65,8 @@ export default function Experience() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <h2 className="mb-14 overflow-hidden font-display text-[clamp(48px,8vw,130px)] leading-[0.95] font-bold tracking-[-0.06em] sm:mb-20">
           <span className="ex-title block">
-            Experience<span className="text-red">.</span>
+            <span data-scramble>Experience</span>
+            <span className="text-red">.</span>
           </span>
         </h2>
 

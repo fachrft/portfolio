@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger, onReady } from "../lib/gsap";
+import { gsap, ScrollTrigger, onReady, MOTION_OK } from "../lib/gsap";
+import { scramble } from "../lib/scramble";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -22,12 +23,27 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     lenis.stop();
     const offReady = onReady(() => lenis.start());
 
+    // Headings marked data-scramble decrypt once when they scroll into view
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      document.querySelectorAll<HTMLElement>("[data-scramble]").forEach((el) => {
+        const text = el.textContent ?? "";
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 85%",
+          once: true,
+          onEnter: () => scramble(el, text, { duration: 1 }),
+        });
+      });
+    });
+
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
 
     return () => {
       offReady();
+      mm.revert();
       window.removeEventListener("load", refresh);
       gsap.ticker.remove(update);
       lenis.destroy();

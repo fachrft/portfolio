@@ -110,9 +110,9 @@ export default function Projects() {
               Selected work
             </p>
             <h2 className="font-display text-[clamp(60px,11vw,190px)] leading-[0.86] font-bold tracking-[-0.06em]">
-              Featured
+              <span data-scramble>Featured</span>
               <br />
-              <span className="text-red">projects</span>
+              <span data-scramble className="text-red">projects</span>
             </h2>
             <p className="mt-8 max-w-md text-silver">
               Apps I&apos;ve built and security work I&apos;ve delivered. Keep scrolling: they slide past, then
@@ -125,12 +125,25 @@ export default function Projects() {
               key={p.title}
               className="grid min-h-svh content-center items-center gap-8 border-b border-line bg-background px-5 py-24 sm:px-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16 motion-safe:h-full motion-safe:w-screen motion-safe:shrink-0 motion-safe:border motion-safe:py-20"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-line bg-[#111]">
-                <Image src={p.image} alt={`${p.title} preview`} fill unoptimized className="object-cover" />
+              <a
+                href={p.link ?? "#projects"}
+                target={p.link ? "_blank" : undefined}
+                rel={p.link ? "noopener noreferrer" : undefined}
+                data-cursor={p.link ? "View" : "Private"}
+                aria-label={p.link ? `Open ${p.title}` : `${p.title}, client work`}
+                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-line bg-[#111]"
+              >
+                <Image
+                  src={p.image}
+                  alt={`${p.title} preview`}
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
                 <span className="absolute top-4 left-4 rounded-full bg-background/80 px-3 py-1 text-xs text-silver backdrop-blur">
                   Preview placeholder
                 </span>
-              </div>
+              </a>
               <div>
                 <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
                   <span className="font-display font-bold text-red">0{i + 1}</span>

@@ -46,6 +46,12 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Custom cursor replaces the system one on mouse/trackpad */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;

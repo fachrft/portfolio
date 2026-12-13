@@ -72,7 +72,7 @@ export default function Services() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="sv-head mb-16 flex flex-wrap items-end justify-between gap-6 sm:mb-24">
           <h2 className="font-display text-[clamp(48px,8vw,130px)] leading-[0.9] font-bold tracking-[-0.06em]">
-            What I <span className="text-red">offer</span>
+            <span data-scramble>What I</span> <span data-scramble className="text-red">offer</span>
           </h2>
           <p className="max-w-md text-silver">
             I offer a range of services to help bring your ideas to life with modern technologies and best
