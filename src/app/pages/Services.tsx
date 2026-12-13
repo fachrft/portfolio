@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap, MOTION_OK } from "../lib/gsap";
+import WebLine from "../components/WebLine";
 
 const services = [
   {
@@ -71,10 +72,11 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" ref={root} className="relative bg-background py-28 sm:py-40">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+    <section id="services" ref={root} className="relative bg-background pt-16 pb-28 sm:pb-40">
+      <WebLine />
+      <div className="mx-auto mt-12 max-w-[1400px] px-5 sm:mt-20 sm:px-10">
         <div className="sv-head mb-16 flex flex-wrap items-end justify-between gap-6 sm:mb-24">
-          <h2 className="font-display text-[clamp(48px,8vw,130px)] leading-[0.9] font-bold tracking-[-0.06em]">
+          <h2 data-skew className="font-display text-[clamp(48px,8vw,130px)] leading-[0.9] font-bold tracking-[-0.06em]">
             <span data-scramble className="comic">What I</span> <span data-scramble className="text-red">offer</span>
           </h2>
           <p className="max-w-md text-silver">

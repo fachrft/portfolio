@@ -167,6 +167,7 @@ export default function Projects() {
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-magnetic
                     className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-red px-6 text-sm font-medium text-white transition-colors hover:bg-[#b5141a]"
                   >
                     View project <Arrow />
@@ -193,6 +194,7 @@ export default function Projects() {
           href="https://github.com/fachrft"
           target="_blank"
           rel="noopener noreferrer"
+          data-magnetic
           className="inline-flex min-h-12 items-center gap-3 rounded-full border border-line px-7 text-foreground transition-colors hover:border-red hover:text-red"
         >
           View GitHub profile <Arrow />

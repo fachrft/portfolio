@@ -8,6 +8,7 @@ const links = [
   { name: "Services", href: "#services" },
   { name: "Work", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -57,6 +58,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
+            data-magnetic
             className="nav-cta hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-medium text-white transition-colors duration-500 hover:bg-[#b5141a] lg:inline-flex"
           >
             <span className="h-2 w-2 rounded-full bg-white" />

@@ -23,6 +23,17 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     lenis.stop();
     const offReady = onReady(() => lenis.start());
 
+    // Big headings marked data-skew lean with scroll speed
+    const skewers = Array.from(document.querySelectorAll<HTMLElement>("[data-skew]")).map((el) =>
+      gsap.quickTo(el, "skewY", { duration: 0.6, ease: "power3.out" })
+    );
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onSkew = ({ velocity }: { velocity: number }) => {
+      const k = gsap.utils.clamp(-7, 7, velocity * 0.35);
+      skewers.forEach((s) => s(k));
+    };
+    if (!still) lenis.on("scroll", onSkew);
+
     // Headings marked data-scramble decrypt once when they scroll into view
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {

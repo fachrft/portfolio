@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { drawSpider } from "../lib/spider";
+import { onReady } from "../lib/gsap";
 
 type Knot = { bx: number; by: number; x: number; y: number; vx: number; vy: number };
 
@@ -29,6 +31,71 @@ export default function WebField({ className = "" }: { className?: string }) {
     let raf = 0;
     let visible = true;
     const mouse = { x: -9999, y: -9999 };
+    // The spider drops in on a thread, then wanders the web and comes to look at the pointer
+    const spider = { x: 0, y: -60, angle: Math.PI / 2, tx: 0, ty: 0, gait: 0, moving: 0, dropping: true };
+
+    const pickTarget = () => {
+      const k = web[(Math.random() * SPOKES) | 0][3 + ((Math.random() * 6) | 0)];
+      spider.tx = k.x;
+      spider.ty = k.y;
+    };
+
+    let ready = false;
+    const offReady = onReady(() => {
+      ready = true;
+    });
+
+    const stepSpider = () => {
+      if (!ready) return;
+      if (spider.dropping) {
+        spider.y += (cy - spider.y) * 0.035;
+        spider.x = cx;
+        spider.angle = Math.PI / 2;
+        spider.moving = 0.4;
+        spider.gait += 0.12;
+        if (Math.abs(cy - spider.y) < 1.5) {
+          spider.dropping = false;
+          pickTarget();
+        }
+        return;
+      }
+      const chasing = mouse.x > -9000;
+      const tx = chasing ? mouse.x : spider.tx;
+      const ty = chasing ? mouse.y : spider.ty;
+      const dx = tx - spider.x;
+      const dy = ty - spider.y;
+      const d = Math.hypot(dx, dy);
+      const stop = chasing ? 70 : 6;
+      if (d > stop) {
+        const speed = chasing ? 1.9 : 1.1;
+        spider.x += (dx / d) * speed;
+        spider.y += (dy / d) * speed;
+        let turn = Math.atan2(dy, dx) - spider.angle;
+        turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+        spider.angle += turn * 0.12;
+        spider.gait += speed * 0.32;
+        spider.moving += (1 - spider.moving) * 0.2;
+      } else {
+        spider.moving *= 0.85;
+        if (!chasing && Math.random() < 0.01) pickTarget();
+      }
+    };
+
+    const paintSpider = () => {
+      if (spider.dropping || spider.y < cy) {
+        ctx.strokeStyle = "rgba(201,204,209,0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(spider.x, 0);
+        ctx.lineTo(spider.x, spider.y);
+        ctx.stroke();
+      }
+      ctx.save();
+      ctx.translate(spider.x, spider.y);
+      ctx.rotate(spider.angle);
+      drawSpider(ctx, { gait: spider.gait, moving: spider.moving, scale: w < 640 ? 1.3 : 1.9 });
+      ctx.restore();
+    };
 
     const build = () => {
       const r = canvas.getBoundingClientRect();
@@ -50,7 +117,12 @@ export default function WebField({ className = "" }: { className?: string }) {
           return { bx, by, x: bx, y: by, vx: 0, vy: 0 };
         });
       });
-      if (still) draw(0);
+      spider.x = cx;
+      if (still) {
+        spider.dropping = false;
+        spider.y = cy;
+        draw(0);
+      }
     };
 
     const strand = (x1: number, y1: number, x2: number, y2: number, sag: boolean) => {
@@ -120,6 +192,9 @@ export default function WebField({ className = "" }: { className?: string }) {
       ctx.beginPath();
       ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
       ctx.fill();
+
+      if (!still) stepSpider();
+      paintSpider();
     };
 
     const loop = (t: number) => {
@@ -150,6 +225,7 @@ export default function WebField({ className = "" }: { className?: string }) {
     if (!still) raf = requestAnimationFrame(loop);
 
     return () => {
+      offReady();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

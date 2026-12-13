@@ -7,6 +7,7 @@ import Skills from "./pages/Skills";
 import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Experience from "./pages/Experience";
+import Education from "./pages/Education";
 import Contact from "./pages/Contact";
 
 export default function Page() {
@@ -22,6 +23,7 @@ export default function Page() {
           <Services />
           <Projects />
           <Experience />
+          <Education />
           <Contact />
         </main>
       </SmoothScroll>

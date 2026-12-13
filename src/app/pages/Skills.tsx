@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { gsap, MOTION_OK } from "../lib/gsap";
+import { gsap, ScrollTrigger, MOTION_OK } from "../lib/gsap";
 
 const build = [
   { name: "JavaScript", icon: "/icon-skills/icons8-javascript.svg" },
@@ -73,6 +73,21 @@ export default function Skills() {
             0
           );
 
+        // Marquee speeds up with scroll and flips direction with it
+        const loop = gsap.to(".sk-marquee", { xPercent: -50, ease: "none", duration: 30, repeat: -1 });
+        loop.totalTime(loop.duration() * 100); // room to play backwards
+        let dir = 1;
+        const st = ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          onUpdate: (self) => {
+            if (self.direction !== dir) dir = self.direction;
+            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 250, 8);
+            gsap.to(loop, { timeScale: dir * boost, duration: 0.2, overwrite: true });
+            gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.2, ease: "power2.out" });
+          },
+        });
+
         gsap.from(".sk-head", {
           y: 80,
           x: -60,
@@ -99,6 +114,8 @@ export default function Skills() {
           stagger: 0.05,
           scrollTrigger: { trigger: ".sk-secure", start: "top 90%" },
         });
+
+        return () => st.kill();
       });
     });
     return () => {
@@ -110,7 +127,7 @@ export default function Skills() {
   return (
     <>
       <div aria-hidden="true" className="overflow-hidden border-y border-line bg-silver py-5 text-background">
-        <div className="animate-marquee flex w-max gap-10 font-display text-3xl font-bold tracking-[-0.03em] whitespace-nowrap sm:text-4xl">
+        <div className="sk-marquee flex w-max gap-10 font-display text-3xl font-bold tracking-[-0.03em] whitespace-nowrap sm:text-4xl">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-10">
               {ticker.map((t) => (
@@ -141,7 +158,7 @@ export default function Skills() {
       <section ref={panel} data-nav-theme="red" data-nav-start="top bottom" className="halftone relative bg-red pb-28 text-background sm:pb-36">
         <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-28">
           <div className="sk-head flex flex-wrap items-end justify-between gap-8">
-            <h3 className="comic-dark max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
+            <h3 data-skew className="comic-dark max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
               What I work with, day to day
             </h3>
             <div className="flex gap-8 sm:gap-12">

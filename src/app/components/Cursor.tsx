@@ -56,7 +56,32 @@ export default function Cursor() {
       traf = pts.length ? requestAnimationFrame(drawTrail) : 0;
     };
 
+    // Magnetic buttons: anything marked data-magnetic leans toward the pointer
+    const mags = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]")).map((el) => ({
+      el,
+      x: gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" }),
+      y: gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" }),
+      on: false,
+    }));
+    const pull = (e: PointerEvent) => {
+      for (const m of mags) {
+        const r = m.el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const near = Math.abs(dx) < r.width / 2 + 36 && Math.abs(dy) < r.height / 2 + 36;
+        if (near) {
+          m.on = true;
+          m.x(dx * 0.3);
+          m.y(dy * 0.4);
+        } else if (m.on) {
+          m.on = false;
+          gsap.to(m.el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.35)" });
+        }
+      }
+    };
+
     const move = (e: PointerEvent) => {
+      pull(e);
       pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
       if (!traf) traf = requestAnimationFrame(drawTrail);
       gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.2, overwrite: "auto" });
