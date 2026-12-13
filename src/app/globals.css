@@ -1,164 +1,140 @@
 @import "tailwindcss";
 
 :root {
-  --background: #272a27;
-  --foreground: #ebdcc4;
-}
-
-html {
-  scroll-behavior: smooth;
+  --background: #0a0a0a;
+  --foreground: #f2f2f2;
+  --red: #d71920;
+  --silver: #c9ccd1;
+  --muted: #9a9ca1;
+  --line: #2a2a2c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font_inter: var(--font_inter);
+  --color-red: var(--red);
+  --color-silver: var(--silver);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #272a27;
-    --foreground: #ebdcc4;
-  }
+html {
+  background: var(--background);
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font_inter);
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
+/* Lenis */
 html.lenis,
 html.lenis body {
   height: auto;
 }
-
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-
 .lenis.lenis-stopped {
   overflow: hidden;
 }
 
-.lenis.lenis-scrolling iframe {
+/* Custom cursor replaces the system one on mouse/trackpad */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* Nav button turns black over red sections */
+.nav-red .nav-cta,
+.nav-red-intro .nav-cta {
+  background-color: var(--background);
+}
+.nav-red .nav-cta:hover,
+.nav-red-intro .nav-cta:hover {
+  background-color: #1f1f1f;
+}
+
+/* Comic accents: offset print shadow and halftone dots */
+.comic {
+  text-shadow: 0.035em 0.035em 0 var(--red);
+}
+.comic-dark {
+  text-shadow: 0.035em 0.035em 0 rgba(10, 10, 10, 0.85);
+}
+.comic-dark .text-background {
+  text-shadow: 0.035em 0.035em 0 rgba(242, 242, 242, 0.45);
+}
+.halftone {
+  isolation: isolate;
+}
+.halftone::before,
+.halftone-light {
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+.halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
+  color: rgba(10, 10, 10, 0.28);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 62%);
+}
+.halftone-light {
+  color: rgba(201, 204, 209, 0.12);
+  mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 70%);
 }
 
-/* Wave Animation for Hand Emoji */
-@keyframes wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(20deg);
-  }
-  75% {
-    transform: rotate(-10deg);
-  }
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }
 
-.animate-wave {
-  animation: wave 1.5s ease-in-out infinite;
+::selection {
+  background: var(--red);
+  color: #fff;
 }
 
-
-/* Marquee Animation */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 20s linear infinite;
-}
-
-/* Preloader Animations */
-@keyframes letter-up {
-  0% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-letter-up {
-  opacity: 0;
-  animation: letter-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes slide-up {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-up {
-  opacity: 0;
-  animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes loading-bar {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.animate-loading-bar {
-  animation: loading-bar 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Custom Scrollbar - Sleek & Premium */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--foreground);
-  opacity: 0.3;
-  border-radius: 100px;
-  border: 2px solid var(--background);
-  transition: all 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
-  opacity: 0.6;
-}
-
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(235, 220, 196, 0.3) var(--background);
+  scrollbar-color: #3a3a3c var(--background);
 }
 
-/* Selection styling */
-::selection {
-  background: var(--foreground);
-  color: var(--background);
+/* Scroll cue in the hero */
+@keyframes scrollcue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+/* Horizontal project track (motion only) */
+@media (prefers-reduced-motion: no-preference) {
+  .work-track {
+    display: flex;
+    width: calc(var(--panels) * 100vw);
+    height: 100%;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 
@@ -8,10 +8,16 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Fachrifat Zhafran Triyadi | Software Engineer",
+  title: "Fachrifat Zhafran Triyadi | Software & System Engineer",
   description:
-    "Software Engineer focused on building clean, scalable, and maintainable web applications.",
+    "Software & System Engineer from Jakarta. I build web and mobile apps, and keep enterprise endpoints, email gateways and identity systems secure.",
   icons: {
     icon: "/icon.svg",
   },
@@ -24,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${inter.variable} ${grotesk.variable} antialiased`}>
         <Navbar />
         {children}
       </body>
