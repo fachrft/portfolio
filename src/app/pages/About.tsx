@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import PhotoShader from "../components/PhotoShader";
+import Image from "next/image";
 import { gsap, MOTION_OK } from "../lib/gsap";
 
 const intro =
@@ -88,8 +88,7 @@ export default function About() {
       <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <figure className="mx-auto w-full max-w-[460px] lg:max-w-none">
           <div
-            className="ab-frame relative aspect-[4/5] overflow-hidden rounded-[24px] border border-line bg-[#111]"
-            data-cursor="Hover me"
+            className="ab-frame group relative aspect-[4/5] overflow-hidden rounded-[24px] border border-line bg-[#111]"
           >
             <span
               aria-hidden="true"
@@ -101,8 +100,14 @@ export default function About() {
               aria-hidden="true"
               className="ab-circle absolute bottom-[-18%] left-1/2 aspect-square w-[82%] -translate-x-1/2 rounded-full bg-red"
             />
-            <div className="ab-photo absolute inset-0">
-              <PhotoShader src="/profile-cutout.webp" alt="Portrait of Fachrifat Zhafran Triyadi" />
+            <div className="ab-photo absolute inset-x-0 bottom-0 h-[96%]">
+              <Image
+                src="/profile-cutout.webp"
+                alt="Portrait of Fachrifat Zhafran Triyadi"
+                fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="object-contain object-bottom grayscale transition-[filter] duration-700 ease-out group-hover:grayscale-0 [@media(hover:none)]:grayscale-0"
+              />
             </div>
             <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-background/80 px-3 py-1.5 text-xs text-silver backdrop-blur">
               Jakarta, Indonesia
