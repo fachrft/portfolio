@@ -155,7 +155,7 @@ export default function Skills() {
         </div>
       </section>
 
-      <section ref={panel} data-nav-theme="red" data-nav-start="top bottom" className="halftone relative bg-red pb-28 text-background sm:pb-36">
+      <section ref={panel} data-section="#skills" data-nav-theme="red" data-nav-start="top bottom" className="halftone relative bg-red pb-28 text-background sm:pb-36">
         <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-28">
           <div className="sk-head flex flex-wrap items-end justify-between gap-8">
             <h3 data-skew className="comic-dark max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
