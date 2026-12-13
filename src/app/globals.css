@@ -95,6 +95,15 @@ html.lenis body {
   mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 70%);
 }
 
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;
