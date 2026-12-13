@@ -1,38 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { gsap, ScrollTrigger, MOTION_OK } from "../lib/gsap";
-
-const build = [
-  { name: "JavaScript", icon: "/icon-skills/icons8-javascript.svg" },
-  { name: "TypeScript", icon: "/icon-skills/icons8-typescript.svg" },
-  { name: "React", icon: "/icon-skills/react.png" },
-  { name: "Next.js", icon: "/icon-skills/icons8-next.js.svg" },
-  { name: "Node.js", icon: "/icon-skills/nodejs.png" },
-  { name: "Express.js", icon: "/icon-skills/expressjs.svg" },
-  { name: "Flutter", icon: "/icon-skills/icons8-flutter-logo.svg" },
-  { name: "Laravel", icon: "/icon-skills/laravel.png" },
-  { name: "PHP", icon: "/icon-skills/php.png" },
-  { name: "Inertia.js", icon: "/icon-skills/inertia.png" },
-  { name: "MySQL", icon: "/icon-skills/mysql.png" },
-  { name: "PostgreSQL", icon: "/icon-skills/postgresql.png" },
-  { name: "Supabase", icon: "/icon-skills/supabase.png" },
-  { name: "Linux", icon: "/icon-skills/linux.png" },
-  { name: "GitHub", icon: "/icon-skills/github.png" },
-  { name: "n8n", icon: "/icon-skills/n8n.svg" },
-];
-
-const secure = [
-  "Trend Micro Vision One",
-  "Apex One",
-  "Deep Discovery Email Inspector",
-  "Cloud Email Gateway Protection",
-  "Phishing simulation",
-  "Active Directory",
-  "Exchange Online",
-  "Patching and maintenance",
-];
+import SkillWeb, { SkillRows, ALL_SKILLS } from "../components/SkillWeb";
 
 const ticker = ["Web apps", "Mobile apps", "Automation", "Endpoint security", "Email security", "Identity"];
 
@@ -98,23 +68,6 @@ export default function Skills() {
           ease: "back.out(1.4)",
           scrollTrigger: { trigger: panel.current, start: "top 80%" },
         });
-        gsap.from(".sk-tile", {
-          y: 50,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.04,
-          scrollTrigger: { trigger: ".sk-build", start: "top 85%" },
-        });
-        gsap.from(".sk-chip", {
-          y: 30,
-          opacity: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: ".sk-secure", start: "top 90%" },
-        });
-
         return () => st.kill();
       });
     });
@@ -163,7 +116,7 @@ export default function Skills() {
             </h3>
             <div className="flex gap-8 sm:gap-12">
               {[
-                ["16+", "Technologies"],
+                ["24", "Skills"],
                 ["3+", "Years learning"],
                 ["∞", "Always learning"],
               ].map(([v, l]) => (
@@ -175,46 +128,22 @@ export default function Skills() {
             </div>
           </div>
 
-          <div className="sk-build mt-16">
-            <p className="mb-5 flex items-center gap-3 font-display text-lg font-bold text-white">
-              <span className="h-px w-10 bg-white" />
-              Build
-            </p>
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8">
-              {build.map((s) => (
-                <div
-                  key={s.name}
-                  className="sk-tile group flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#f2f2f2] p-2 transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <Image
-                    src={s.icon}
-                    alt=""
-                    width={56}
-                    height={56}
-                    className="h-8 w-8 object-contain sm:h-12 sm:w-12"
-                  />
-                  <span className="text-center text-[11px] leading-tight font-medium text-background sm:text-sm">
-                    {s.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="sk-secure mt-14">
-            <p className="mb-5 flex items-center gap-3 font-display text-lg font-bold text-white">
-              <span className="h-px w-10 bg-white" />
-              Secure
-            </p>
-            <div className="flex flex-wrap gap-2 sm:gap-3">
-              {secure.map((s) => (
-                <span
-                  key={s}
-                  className="sk-chip rounded-full bg-[#f2f2f2] px-5 py-3 text-sm font-medium text-background sm:text-base"
-                >
-                  {s}
-                </span>
-              ))}
+          <div className="mt-14 sm:mt-20">
+            <SkillWeb />
+            <SkillRows />
+            <div className="sr-only">
+              <h4>Build</h4>
+              <ul>
+                {ALL_SKILLS.build.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <h4>Secure</h4>
+              <ul>
+                {ALL_SKILLS.secure.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
