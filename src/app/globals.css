@@ -52,6 +52,16 @@ html.lenis body {
   cursor: none !important;
 }
 
+/* Nav button turns black over red sections */
+.nav-red .nav-cta,
+.nav-red-intro .nav-cta {
+  background-color: var(--background);
+}
+.nav-red .nav-cta:hover,
+.nav-red-intro .nav-cta:hover {
+  background-color: #1f1f1f;
+}
+
 :focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;

@@ -37,6 +37,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       });
     });
 
+    // Flip the nav button to black while the nav sits over a red section
+    const navTriggers = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-theme="red"]')).map((el) =>
+      ScrollTrigger.create({
+        trigger: el,
+        start: el.dataset.navStart ?? "top 70px",
+        end: "bottom 70px",
+        onToggle: (self) => document.documentElement.classList.toggle("nav-red", self.isActive),
+      })
+    );
+
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
@@ -44,6 +54,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     return () => {
       offReady();
       mm.revert();
+      navTriggers.forEach((t) => t.kill());
+      document.documentElement.classList.remove("nav-red");
       window.removeEventListener("load", refresh);
       gsap.ticker.remove(update);
       lenis.destroy();

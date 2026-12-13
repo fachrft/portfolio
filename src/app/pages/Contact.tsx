@@ -33,7 +33,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden bg-red text-background">
+    <section id="contact" ref={root} data-nav-theme="red" className="relative overflow-hidden bg-red text-background">
       <div className="mx-auto max-w-[1400px] px-5 pt-32 pb-10 sm:px-10 sm:pt-48">
         <p className="mb-8 flex items-center gap-3 text-sm text-background/80">
           <span className="h-px w-10 bg-background" />

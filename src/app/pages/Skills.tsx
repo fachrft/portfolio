@@ -54,6 +54,11 @@ export default function Skills() {
               pin: true,
               scrub: 1,
               invalidateOnRefresh: true,
+              // The dot fills the screen with red near the end: flip the nav button
+              onUpdate: (self) =>
+                document.documentElement.classList.toggle("nav-red-intro", self.progress > 0.7),
+              onLeave: () => document.documentElement.classList.remove("nav-red-intro"),
+              onLeaveBack: () => document.documentElement.classList.remove("nav-red-intro"),
             },
           })
           .to(".sk-title", { opacity: 0, x: -80, duration: 0.35 }, 0.25)
@@ -93,7 +98,10 @@ export default function Skills() {
         });
       });
     });
-    return () => ctx.revert();
+    return () => {
+      document.documentElement.classList.remove("nav-red-intro");
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -127,7 +135,7 @@ export default function Skills() {
         </div>
       </section>
 
-      <section ref={panel} className="relative bg-red pb-28 text-background sm:pb-36">
+      <section ref={panel} data-nav-theme="red" data-nav-start="top bottom" className="relative bg-red pb-28 text-background sm:pb-36">
         <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-28">
           <div className="sk-head flex flex-wrap items-end justify-between gap-8">
             <h3 className="max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
@@ -182,7 +190,7 @@ export default function Skills() {
               {secure.map((s) => (
                 <span
                   key={s}
-                  className="sk-chip rounded-full bg-background px-5 py-3 text-sm text-silver sm:text-base"
+                  className="sk-chip rounded-full bg-[#f2f2f2] px-5 py-3 text-sm font-medium text-background sm:text-base"
                 >
                   {s}
                 </span>

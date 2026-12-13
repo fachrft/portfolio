@@ -57,7 +57,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#b5141a] lg:inline-flex"
+            className="nav-cta hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-medium text-white transition-colors duration-500 hover:bg-[#b5141a] lg:inline-flex"
           >
             <span className="h-2 w-2 rounded-full bg-white" />
             Let&apos;s talk
