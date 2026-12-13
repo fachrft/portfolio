@@ -44,11 +44,14 @@ export default function Services() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap.from(".sv-head > *", {
-          y: 60,
+          y: 80,
+          x: -60,
+          rotation: -6,
+          transformOrigin: "0% 0%",
           opacity: 0,
-          stagger: 0.1,
-          duration: 1,
-          ease: "power3.out",
+          stagger: 0.12,
+          duration: 1.3,
+          ease: "back.out(1.4)",
           scrollTrigger: { trigger: ".sv-head", start: "top 80%" },
         });
         const cards = gsap.utils.toArray<HTMLElement>(".sv-card");
@@ -72,7 +75,7 @@ export default function Services() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="sv-head mb-16 flex flex-wrap items-end justify-between gap-6 sm:mb-24">
           <h2 className="font-display text-[clamp(48px,8vw,130px)] leading-[0.9] font-bold tracking-[-0.06em]">
-            <span data-scramble>What I</span> <span data-scramble className="text-red">offer</span>
+            <span data-scramble className="comic">What I</span> <span data-scramble className="text-red">offer</span>
           </h2>
           <p className="max-w-md text-silver">
             I offer a range of services to help bring your ideas to life with modern technologies and best

@@ -110,7 +110,7 @@ export default function Projects() {
               Selected work
             </p>
             <h2 className="font-display text-[clamp(60px,11vw,190px)] leading-[0.86] font-bold tracking-[-0.06em]">
-              <span data-scramble>Featured</span>
+              <span data-scramble className="comic">Featured</span>
               <br />
               <span data-scramble className="text-red">projects</span>
             </h2>

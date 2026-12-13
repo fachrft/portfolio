@@ -33,13 +33,13 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" ref={root} data-nav-theme="red" className="relative overflow-hidden bg-red text-background">
+    <section id="contact" ref={root} data-nav-theme="red" className="halftone relative overflow-hidden bg-red text-background">
       <div className="mx-auto max-w-[1400px] px-5 pt-32 pb-10 sm:px-10 sm:pt-48">
         <p className="mb-8 flex items-center gap-3 text-sm text-background/80">
           <span className="h-px w-10 bg-background" />
           Contact
         </p>
-        <h2 className="ct-title origin-bottom-left font-display text-[clamp(52px,9.5vw,170px)] leading-[0.88] font-bold tracking-[-0.06em] text-white">
+        <h2 className="ct-title comic-dark origin-bottom-left font-display text-[clamp(52px,9.5vw,170px)] leading-[0.88] font-bold tracking-[-0.06em] text-white">
           Have an idea?
           <br />
           <span className="text-background">Let&apos;s build it together.</span>

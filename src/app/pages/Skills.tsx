@@ -74,10 +74,13 @@ export default function Skills() {
           );
 
         gsap.from(".sk-head", {
-          y: 60,
+          y: 80,
+          x: -60,
+          rotation: -5,
+          transformOrigin: "0% 0%",
           opacity: 0,
-          duration: 1,
-          ease: "power3.out",
+          duration: 1.3,
+          ease: "back.out(1.4)",
           scrollTrigger: { trigger: panel.current, start: "top 80%" },
         });
         gsap.from(".sk-tile", {
@@ -135,10 +138,10 @@ export default function Skills() {
         </div>
       </section>
 
-      <section ref={panel} data-nav-theme="red" data-nav-start="top bottom" className="relative bg-red pb-28 text-background sm:pb-36">
+      <section ref={panel} data-nav-theme="red" data-nav-start="top bottom" className="halftone relative bg-red pb-28 text-background sm:pb-36">
         <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-28">
           <div className="sk-head flex flex-wrap items-end justify-between gap-8">
-            <h3 className="max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
+            <h3 className="comic-dark max-w-[14ch] font-display text-[clamp(40px,6vw,92px)] leading-[0.95] font-bold tracking-[-0.05em] text-white">
               What I work with, day to day
             </h3>
             <div className="flex gap-8 sm:gap-12">

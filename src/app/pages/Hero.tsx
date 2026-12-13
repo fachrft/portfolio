@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, MOTION_OK, onReady } from "../lib/gsap";
 import { scramble } from "../lib/scramble";
-import NetworkField from "../components/NetworkField";
+import WebField from "../components/WebField";
 
 const clockFmt = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jakarta",
@@ -53,8 +53,7 @@ export default function Hero() {
           .to(".hero-l1", { yPercent: -260, opacity: 0, ease: "power2.in", duration: 1 }, 0)
           .to(".hero-l3", { yPercent: 260, opacity: 0, ease: "power2.in", duration: 1 }, 0)
           .to(".hero-l2", { scale: 9, ease: "power3.in", duration: 1 }, 0)
-          .to(".hero-l2", { opacity: 0, duration: 0.25 }, 0.75)
-          .to(".hero-glow", { scale: 2.4, opacity: 0, ease: "power2.in", duration: 1 }, 0);
+          .to(".hero-l2", { opacity: 0, duration: 0.25 }, 0.75);
 
         return () => {
           off();
@@ -74,11 +73,8 @@ export default function Hero() {
       ref={root}
       className="relative flex h-svh flex-col overflow-hidden bg-background px-5 pt-28 pb-8 sm:px-10"
     >
-      <NetworkField className="hero-net pointer-events-none absolute inset-0 h-full w-full" />
-      <div
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute top-1/2 left-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full border border-red/30"
-      />
+      <WebField className="hero-net pointer-events-none absolute inset-0 h-full w-full" />
+      <div aria-hidden="true" className="halftone-light pointer-events-none absolute right-0 bottom-0 h-[45vh] w-[45vw]" />
 
       <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-2 text-sm text-silver sm:grid-cols-3">
         <span className={corner}>@fachrftzhafrn_</span>
@@ -100,7 +96,7 @@ export default function Hero() {
       >
         <span aria-hidden="true" className={`hero-l1 ${line}`}>
           <span className="hero-in block">
-            <span className="hero-scr" data-text="Software">Software</span>{" "}
+            <span className="hero-scr comic" data-text="Software">Software</span>{" "}
             <span className="hero-scr text-red" data-text="&">&amp;</span>
           </span>
         </span>
@@ -110,7 +106,7 @@ export default function Hero() {
           </span>
         </span>
         <span aria-hidden="true" className={`hero-l3 ${line}`}>
-          <span className="hero-in hero-scr block" data-text="Engineer">
+          <span className="hero-in hero-scr comic block" data-text="Engineer">
             Engineer
           </span>
         </span>

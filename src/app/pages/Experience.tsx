@@ -48,10 +48,13 @@ export default function Experience() {
         );
         gsap.utils.toArray<HTMLElement>(".ex-item").forEach((el) => {
           gsap.from(el, {
-            y: 50,
+            y: 70,
+            x: -50,
+            rotation: -4,
+            transformOrigin: "0% 0%",
             opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
+            duration: 1.2,
+            ease: "back.out(1.4)",
             scrollTrigger: { trigger: el, start: "top 85%" },
           });
         });
@@ -65,7 +68,7 @@ export default function Experience() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <h2 className="mb-14 overflow-hidden font-display text-[clamp(48px,8vw,130px)] leading-[0.95] font-bold tracking-[-0.06em] sm:mb-20">
           <span className="ex-title block">
-            <span data-scramble>Experience</span>
+            <span data-scramble className="comic">Experience</span>
             <span className="text-red">.</span>
           </span>
         </h2>

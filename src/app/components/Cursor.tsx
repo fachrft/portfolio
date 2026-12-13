@@ -10,12 +10,13 @@ import { gsap } from "../lib/gsap";
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const trail = useRef<HTMLCanvasElement>(null);
   const [label, setLabel] = useState("");
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || still || !dot.current || !ring.current) return;
+    if (!fine || still || !dot.current || !ring.current || !trail.current) return;
 
     document.documentElement.classList.add("has-cursor");
     gsap.set([dot.current, ring.current], { xPercent: -50, yPercent: -50, opacity: 0 });
@@ -24,7 +25,40 @@ export default function Cursor() {
     const rx = gsap.quickTo(ring.current, "x", { duration: 0.45, ease: "power3.out" });
     const ry = gsap.quickTo(ring.current, "y", { duration: 0.45, ease: "power3.out" });
 
+    // Silk thread: a thin red line that follows the pointer and fades out
+    const cv = trail.current!;
+    const tctx = cv.getContext("2d")!;
+    const LIFE = 420;
+    const pts: { x: number; y: number; t: number }[] = [];
+    let traf = 0;
+    const sizeTrail = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(window.innerWidth * dpr);
+      cv.height = Math.round(window.innerHeight * dpr);
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    sizeTrail();
+    window.addEventListener("resize", sizeTrail);
+    const drawTrail = () => {
+      const now = performance.now();
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      tctx.lineCap = "round";
+      for (let i = 1; i < pts.length; i++) {
+        const a = 1 - (now - pts[i].t) / LIFE;
+        tctx.strokeStyle = `rgba(215,25,32,${a * 0.75})`;
+        tctx.lineWidth = 0.6 + a * 1.2;
+        tctx.beginPath();
+        tctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+        tctx.lineTo(pts[i].x, pts[i].y);
+        tctx.stroke();
+      }
+      traf = pts.length ? requestAnimationFrame(drawTrail) : 0;
+    };
+
     const move = (e: PointerEvent) => {
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (!traf) traf = requestAnimationFrame(drawTrail);
       gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.2, overwrite: "auto" });
       dx(e.clientX);
       dy(e.clientY);
@@ -76,6 +110,8 @@ export default function Cursor() {
     window.addEventListener("pointerup", up);
 
     return () => {
+      cancelAnimationFrame(traf);
+      window.removeEventListener("resize", sizeTrail);
       document.documentElement.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerover", over);
@@ -88,6 +124,7 @@ export default function Cursor() {
 
   return (
     <div aria-hidden="true">
+      <canvas ref={trail} className="pointer-events-none fixed inset-0 z-[199] h-screen w-screen" />
       <div
         ref={ring}
         className="pointer-events-none fixed top-0 left-0 z-[200] flex opacity-0 h-10 w-10 items-center justify-center rounded-full border border-silver/60"
