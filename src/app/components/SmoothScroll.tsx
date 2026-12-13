@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ReactLenis, type LenisRef } from "lenis/react";
+import { useEffect } from "react";
+import Lenis from "lenis";
 import { gsap, ScrollTrigger, onReady } from "../lib/gsap";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-
   useEffect(() => {
-    const lenis = lenisRef.current?.lenis;
-    if (!lenis) return;
+    const lenis = new Lenis({
+      lerp: 0.09,
+      smoothWheel: true,
+      anchors: { duration: 1.6 },
+    });
 
     // Drive Lenis from GSAP's ticker so pinned scenes stay in sync.
     const update = (time: number) => lenis.raf(time * 1000);
@@ -26,20 +27,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     window.addEventListener("load", refresh);
 
     return () => {
-      gsap.ticker.remove(update);
-      lenis.off("scroll", ScrollTrigger.update);
       offReady();
       window.removeEventListener("load", refresh);
+      gsap.ticker.remove(update);
+      lenis.destroy();
     };
   }, []);
 
-  return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{ lerp: 0.09, smoothWheel: true, anchors: { duration: 1.6 }, autoRaf: false }}
-    >
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }
