@@ -1,6 +1,7 @@
 import SmoothScroll from "./components/SmoothScroll";
 import Preloader from "./components/Preloader";
 import Hero from "./pages/Hero";
+import About from "./pages/About";
 import Skills from "./pages/Skills";
 import Services from "./pages/Services";
 import Projects from "./pages/Projects";
@@ -14,6 +15,7 @@ export default function Page() {
       <SmoothScroll>
         <main>
           <Hero />
+          <About />
           <Skills />
           <Services />
           <Projects />

@@ -61,13 +61,13 @@ html.lenis body {
   scrollbar-color: #3a3a3c var(--background);
 }
 
-/* Hero photo window: clipped until the scroll zooms it open */
-.hero-window {
-  clip-path: inset(22% 36% 16% 36% round 18px);
-}
-@media (max-width: 700px) {
-  .hero-window {
-    clip-path: inset(29% 18% 22% 18% round 18px);
+/* Scroll cue in the hero */
+@keyframes scrollcue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
   }
 }
 
@@ -100,8 +100,5 @@ html.lenis body {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .hero-window {
-    clip-path: inset(0 round 18px);
   }
 }
