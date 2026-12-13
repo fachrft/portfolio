@@ -1,6 +1,7 @@
 import SmoothScroll from "./components/SmoothScroll";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
+import ScrollSpider from "./components/ScrollSpider";
 import Hero from "./pages/Hero";
 import About from "./pages/About";
 import Skills from "./pages/Skills";
@@ -15,6 +16,7 @@ export default function Page() {
     <>
       <Preloader />
       <Cursor />
+      <ScrollSpider />
       <SmoothScroll>
         <main>
           <Hero />

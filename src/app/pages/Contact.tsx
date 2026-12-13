@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { gsap, MOTION_OK } from "../lib/gsap";
-import HangingSpider from "../components/HangingSpider";
 
 const EMAIL = "fachrifat05@gmail.com";
 
@@ -35,7 +34,6 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={root} data-nav-theme="red" className="halftone relative overflow-hidden bg-red text-background">
-      <HangingSpider className="absolute top-0 right-[8%] h-[220px] w-[120px] sm:right-[14%]" />
       <div className="mx-auto max-w-[1400px] px-5 pt-32 pb-10 sm:px-10 sm:pt-48">
         <p className="mb-8 flex items-center gap-3 text-sm text-background/80">
           <span className="h-px w-10 bg-background" />

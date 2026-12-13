@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, MOTION_OK, onReady } from "../lib/gsap";
-import { scramble } from "../lib/scramble";
+import { scrambleChars } from "../lib/scramble";
 import WebField from "../components/WebField";
 
 const clockFmt = new Intl.DateTimeFormat("en-GB", {
@@ -33,27 +33,56 @@ export default function Hero() {
       mm.add(MOTION_OK, () => {
         const words = gsap.utils.toArray<HTMLElement>(".hero-scr");
         const cancels: (() => void)[] = [];
+        const lines = gsap.utils.toArray<HTMLElement>(".hero-line");
 
         // Intro once the preloader has gone: lines rise while the text decrypts
         gsap.set(".hero-in", { yPercent: 110 });
         gsap.set(".hero-fade", { opacity: 0, y: 20 });
         const off = onReady(() => {
-          gsap.to(".hero-in", { yPercent: 0, duration: 1.2, ease: "power4.out", stagger: 0.1 });
+          gsap.to(".hero-in", {
+            yPercent: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            stagger: 0.1,
+            // let letters fall out of their lines later on
+            onComplete: () => gsap.set(lines, { overflow: "visible" }),
+          });
           gsap.to(".hero-fade", { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.5 });
-          words.forEach((el, i) => cancels.push(scramble(el, el.dataset.text ?? "", { duration: 1.4, delay: i * 0.12 })));
+          words.forEach((el, i) =>
+            cancels.push(scrambleChars(Array.from(el.querySelectorAll<HTMLElement>(".hero-ch")), { duration: 1.4, delay: i * 0.12 }))
+          );
         });
 
         // Scroll: fly through the headline
         gsap
           .timeline({
-            scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", pin: true, scrub: 1 },
+            scrollTrigger: { trigger: root.current, start: "top top", end: "+=110%", pin: true, scrub: 1 },
           })
-          .to(".hero-fade", { opacity: 0, duration: 0.2 }, 0)
-          .to(".hero-net", { opacity: 0, scale: 1.3, ease: "power2.in", duration: 1 }, 0)
-          .to(".hero-l1", { yPercent: -260, opacity: 0, ease: "power2.in", duration: 1 }, 0)
-          .to(".hero-l3", { yPercent: 260, opacity: 0, ease: "power2.in", duration: 1 }, 0)
-          .to(".hero-l2", { scale: 9, ease: "power3.in", duration: 1 }, 0)
-          .to(".hero-l2", { opacity: 0, duration: 0.25 }, 0.75);
+          // corners and copy slide away (explicit start so scrolling back up restores them)
+          .fromTo(".hero-fade", { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.2, immediateRender: false }, 0)
+          // letters snap off the web and fall
+          .fromTo(
+            ".hero-ch",
+            { y: 0, x: 0, rotation: 0, opacity: 1 },
+            {
+              y: () => window.innerHeight * (0.9 + Math.random() * 0.5),
+              x: () => (Math.random() - 0.5) * 160,
+              rotation: () => (Math.random() - 0.5) * 160,
+              opacity: 0.2,
+              ease: "power2.in",
+              duration: 0.55,
+              stagger: { each: 0.018, from: "random" },
+              immediateRender: false,
+            },
+            0.05
+          )
+          // and the web curls into its hub
+          .fromTo(
+            ".hero-net",
+            { scale: 1, rotation: 0, opacity: 1 },
+            { scale: 0.15, rotation: 35, opacity: 0, ease: "power3.in", duration: 0.8, immediateRender: false },
+            0.2
+          );
 
         return () => {
           off();
@@ -64,7 +93,13 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
-  const line = "block overflow-hidden pb-[0.04em]";
+  const line = "hero-line block overflow-hidden pb-[0.04em]";
+  const chars = (word: string) =>
+    [...word].map((c, i) => (
+      <span key={i} className="hero-ch inline-block" data-ch={c}>
+        {c}
+      </span>
+    ));
   const corner = "hero-fade flex items-center gap-2";
 
   return (
@@ -96,19 +131,15 @@ export default function Hero() {
       >
         <span aria-hidden="true" className={`hero-l1 ${line}`}>
           <span className="hero-in block">
-            <span className="hero-scr comic" data-text="Software">Software</span>{" "}
-            <span className="hero-scr text-red" data-text="&">&amp;</span>
+            <span className="hero-scr comic">{chars("Software")}</span>{" "}
+            <span className="hero-scr text-red">{chars("&")}</span>
           </span>
         </span>
-        <span aria-hidden="true" className={`hero-l2 ${line} will-change-transform`}>
-          <span className="hero-in hero-scr block text-silver" data-text="System">
-            System
-          </span>
+        <span aria-hidden="true" className={`hero-l2 ${line}`}>
+          <span className="hero-in hero-scr block text-silver">{chars("System")}</span>
         </span>
         <span aria-hidden="true" className={`hero-l3 ${line}`}>
-          <span className="hero-in hero-scr comic block" data-text="Engineer">
-            Engineer
-          </span>
+          <span className="hero-in hero-scr comic block">{chars("Engineer")}</span>
         </span>
       </h1>
 
