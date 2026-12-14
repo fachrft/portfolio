@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { blip, onSoundChange, setSound } from "../lib/sound";
 
 /** Sound on/off with little equaliser bars. Also adds hover ticks to links and buttons. */
-export default function SoundToggle({ className = "" }: { className?: string }) {
+export default function SoundToggle({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -27,7 +27,10 @@ export default function SoundToggle({ className = "" }: { className?: string }) 
       onClick={() => setSound(!on)}
       aria-pressed={on}
       aria-label={on ? "Turn sound off" : "Turn sound on"}
-      className={`flex h-12 items-center gap-2 rounded-full border border-white/15 bg-background/60 px-4 text-sm text-silver backdrop-blur-md transition-colors hover:text-foreground ${className}`}
+      title={on ? "Sound on" : "Sound off"}
+      className={`flex h-11 items-center justify-center gap-2 rounded-full text-sm text-silver transition-colors hover:text-foreground ${
+        compact ? "w-11" : "px-4"
+      } ${className || "border border-white/15 bg-background/60 backdrop-blur-md"}`}
     >
       <span className="flex h-3.5 items-end gap-[3px]" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
@@ -37,12 +40,12 @@ export default function SoundToggle({ className = "" }: { className?: string }) 
             style={
               on
                 ? { height: "100%", animation: `eq 0.9s ${i * 0.15}s ease-in-out infinite alternate` }
-                : { height: "30%" }
+                : { height: ["45%", "85%", "60%", "35%"][i] }
             }
           />
         ))}
       </span>
-      <span className="hidden sm:inline">{on ? "Sound on" : "Sound off"}</span>
+      {!compact && <span className="hidden sm:inline">{on ? "Sound on" : "Sound off"}</span>}
     </button>
   );
 }
